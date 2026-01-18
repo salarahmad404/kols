@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Expense Tracker</title>
+    <link rel="stylesheet" href="bank-style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>💰 Bank Expense Tracker</h1>
+            <p>Track your income and expenses</p>
+        </div>
+
+        <!-- Summary Cards Section -->
+        <div class="summary-cards">
+            <div class="card income-card">
+                <div class="card-label">Total Income</div>
+                <div class="card-amount" id="totalIncome">$0.00</div>
+            </div>
+            <div class="card expense-card">
+                <div class="card-label">Total Expenses</div>
+                <div class="card-amount" id="totalExpense">$0.00</div>
+            </div>
+            <div class="card balance-card">
+                <div class="card-label">Balance</div>
+                <div class="card-amount" id="balance">$0.00</div>
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-section">
+            <h2>Add Transaction</h2>
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <input type="text" id="description" placeholder="e.g., Salary, Groceries, Rent">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="amount">Amount:</label>
+                    <input type="number" id="amount" placeholder="0.00" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="type">Type:</label>
+                    <select id="type">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category:</label>
+                <select id="category">
+                    <option value="salary">Salary</option>
+                    <option value="freelance">Freelance</option>
+                    <option value="investment">Investment</option>
+                    <option value="food">Food & Groceries</option>
+                    <option value="utilities">Utilities</option>
+                    <option value="rent">Rent</option>
+                    <option value="transportation">Transportation</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Date:</label>
+                <input type="date" id="date">
+            </div>
+
+            <button class="add-btn" onclick="addTransaction()">Add Transaction</button>
+        </div>
+
+        <!-- Transactions List Section -->
+        <div class="transactions-section">
+            <div class="section-header">
+                <h2>Recent Transactions</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterTransactions('all')">All</button>
+                    <button class="filter-btn" onclick="filterTransactions('income')">Income</button>
+                    <button class="filter-btn" onclick="filterTransactions('expense')">Expenses</button>
+                </div>
+            </div>
+
+            <div class="transactions-list" id="transactionsList">
+                <div class="empty-state">
+                    <p>No transactions yet. Add one to get started!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="statistics-section">
+            <h2>Monthly Breakdown</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Income Sources</h3>
+                    <ul id="incomeStats" class="stats-list">
+                        <li>No income recorded</li>
+                    </ul>
+                </div>
+                <div class="stat-card">
+                    <h3>Expense Categories</h3>
+                    <ul id="expenseStats" class="stats-list">
+                        <li>No expenses recorded</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clear All Button -->
+        <div class="action-buttons">
+            <button class="clear-btn" onclick="clearAllTransactions()">Clear All Transactions</button>
+        </div>
+    </div>
+
+    <script src="bank.js"></script>
+</body>
+</html>
